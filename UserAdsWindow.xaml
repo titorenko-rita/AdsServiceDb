@@ -1,0 +1,69 @@
+﻿<Window x:Class="AdsServiceDb.UserAdsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мои объявления"
+        Height="550" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и кнопки -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Мои объявления"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+
+            <Button Content="Добавить"
+                    Width="100" Margin="20,0,0,0"
+                    Click="AddButton_Click"/>
+
+            <Button Content="Редактировать"
+                    Width="110" Margin="10,0,0,0"
+                    Click="EditButton_Click"/>
+
+            <Button Content="Удалить"
+                    Width="100" Margin="10,0,0,0"
+                    Click="DeleteButton_Click"/>
+
+            <Button Content="Завершённые"
+                    Width="130" Margin="10,0,0,0"
+                    Click="FinishedAdsButton_Click"/>
+
+            <Button Content="Назад"
+                    Width="100"
+                    Margin="10,0,0,0"
+                    Click="BackButton_Click"/>
+        </StackPanel>
+
+
+        <!-- Таблица объявлений -->
+        <DataGrid x:Name="UserAdsGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single">
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="Заголовок" Binding="{Binding Title}" Width="200"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+                <DataGridTextColumn Header="Город" Binding="{Binding CityName}" Width="120"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="120"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding AdTypeName}" Width="100"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="100"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="80"/>
+
+                <DataGridTextColumn Header="Дата публикации"
+                                    Binding="{Binding PublishDate, StringFormat=d}"
+                                    Width="120"/>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+    </Grid>
+</Window>
